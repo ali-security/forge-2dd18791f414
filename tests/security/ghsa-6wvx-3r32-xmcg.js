@@ -8,6 +8,7 @@ var forge = require('../../lib/forge');
 require('../../lib/log');
 require('../../lib/tls');
 require('../../lib/http');
+var SKIP = require('../support/skip-report').skip;
 var util = require('../../lib/util');
 
 describe('GHSA-6wvx-3r32-xmcg Security Patch', function() {
@@ -41,7 +42,8 @@ describe('GHSA-6wvx-3r32-xmcg Security Patch', function() {
   before(function() {
     // http.createClient() needs the URL global (Node.js 10+)
     if(typeof URL === 'undefined') {
-      this.skip();
+      SKIP(this, 'http.createClient() needs the URL global (Node.js 10+), ' +
+        'absent on this runtime');
     }
   });
 

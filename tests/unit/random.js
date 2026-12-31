@@ -1,6 +1,7 @@
 var ASSERT = require('assert');
 var RANDOM = require('../../lib/random');
 var UTIL = require('../../lib/util');
+var SKIP = require('../support/skip-report').skip;
 
 (function() {
   describe('random', function() {
@@ -25,7 +26,7 @@ var UTIL = require('../../lib/util');
 
     it('should get raw bytes from the Node.js seed file', function() {
       if(!UTIL.isNodejs) {
-        this.skip();
+        SKIP(this, 'Node.js-only seed file API, not available in the browser');
       }
       _assertBinary(RANDOM.createInstance().seedFileSync(1024), 1024);
     });
@@ -33,7 +34,7 @@ var UTIL = require('../../lib/util');
     it('should get raw bytes from the async Node.js seed file',
       function(done) {
         if(!UTIL.isNodejs) {
-          this.skip();
+          SKIP(this, 'Node.js-only seed file API, not available in the browser');
         }
         RANDOM.createInstance().seedFile(1024, function(err, bytes) {
           ASSERT.ifError(err);

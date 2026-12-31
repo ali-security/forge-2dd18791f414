@@ -1,6 +1,7 @@
 var ASSERT = require('assert');
 require('../../lib/log');
 var forge = require('../../lib/forge');
+var SKIP = require('../support/skip-report').skip;
 
 function isIsolatedNode() {
   return typeof process !== 'undefined' &&
@@ -46,7 +47,8 @@ function reloadLog(setup) {
   describe('log', function() {
     it('should load when URL is not a constructor (#1117)', function() {
       if(!isIsolatedNode()) {
-        this.skip();
+        SKIP(this, 'needs Node.js module reloading (require.cache, ' +
+          'process.execPath), unavailable in browser bundles');
       }
       ASSERT.doesNotThrow(function() {
         reloadLog(function() {
@@ -59,7 +61,8 @@ function reloadLog(setup) {
     it('should load when window.location.href is missing (#1117)',
       function() {
         if(!isIsolatedNode()) {
-          this.skip();
+          SKIP(this, 'needs Node.js module reloading (require.cache, ' +
+          'process.execPath), unavailable in browser bundles');
         }
         ASSERT.doesNotThrow(function() {
           reloadLog(function() {
@@ -70,7 +73,8 @@ function reloadLog(setup) {
 
     it('should load with URL and window.location.href', function() {
       if(!isIsolatedNode()) {
-        this.skip();
+        SKIP(this, 'needs Node.js module reloading (require.cache, ' +
+          'process.execPath), unavailable in browser bundles');
       }
       ASSERT.doesNotThrow(function() {
         reloadLog(function() {

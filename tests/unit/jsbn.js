@@ -1,13 +1,14 @@
 var ASSERT = require('assert');
 var JSBN = require('../../lib/jsbn');
 var UTIL = require('../../lib/util');
+var SKIP = require('../support/skip-report').skip;
 
 describe('jsbn', function() {
   it('should use the Node.js digit size in Node.js', function() {
     // see #1081: Node.js 21+ has a navigator global, which jsbn took as a
     // browser
     if(!UTIL.isNodejs) {
-      this.skip();
+      SKIP(this, 'Node.js-only digit size check, not applicable in the browser');
     }
     ASSERT.equal(new JSBN.BigInteger('1').DB, 28);
   });
